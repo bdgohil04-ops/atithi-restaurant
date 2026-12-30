@@ -1,1 +1,520 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#351019">
+<title>Atithi Restaurant | A Taste of Tradition</title>
+<meta name="description" content="Discover delicious food at Atithi Restaurant. Explore our menu and order your favourite meals.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --wine:#451522;
+  --wine2:#641e30;
+  --gold:#d9ad65;
+  --cream:#fffaf1;
+  --text:#292321;
+  --muted:#817873;
+  --white:#fff;
+  --shadow:0 12px 40px rgba(52,20,27,.10);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--cream)}
+button,input{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+img{width:100%;display:block;object-fit:cover}
+.container{width:min(1160px,92%);margin:auto}
+.serif{font-family:'Playfair Display',serif}
+.topbar{background:#291018;color:#f8e6ca;text-align:center;padding:9px;font-size:12px;letter-spacing:1px}
+header{background:#fffaf1;position:sticky;top:0;z-index:100;border-bottom:1px solid #eee5d9}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-family:'Playfair Display',serif;font-size:27px;font-weight:800;color:var(--wine);line-height:1}
+.logo small{display:block;font:600 9px 'DM Sans';letter-spacing:4px;color:#a17b48;text-align:center;margin-top:6px}
+.navlinks{display:flex;gap:27px;align-items:center;font-size:13px;font-weight:600}
+.navlinks a:hover{color:#a77a38}
+.nav-actions{display:flex;align-items:center;gap:12px}
+.cart-btn,.menu-toggle{border:1px solid #e8daca;background:transparent;padding:11px 14px;border-radius:30px;color:var(--wine);font-weight:700}
+.cart-count{background:var(--gold);border-radius:50%;padding:2px 7px;font-size:11px}
+.primary-btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;background:var(--wine);color:white;border:1px solid var(--wine);padding:14px 23px;border-radius:5px;font-weight:700;font-size:13px;transition:.25s}
+.primary-btn:hover{background:var(--gold);border-color:var(--gold);color:#291018;transform:translateY(-2px)}
+.outline-btn{display:inline-flex;justify-content:center;align-items:center;padding:14px 23px;border:1px solid rgba(255,255,255,.7);color:white;border-radius:5px;font-size:13px;font-weight:700}
+.menu-toggle{display:none}
+.hero{min-height:610px;background:linear-gradient(90deg,rgba(35,12,16,.88),rgba(35,12,16,.5),rgba(35,12,16,.12)),url('https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=1800&q=85') center/cover;display:flex;align-items:center;color:white}
+.hero-content{max-width:650px;padding:95px 0}
+.eyebrow{color:var(--gold);font-size:11px;letter-spacing:4px;font-weight:800;text-transform:uppercase;margin-bottom:22px}
+.hero h1{font:700 clamp(42px,7vw,76px)/1.12 'Playfair Display',serif;margin-bottom:23px}
+.hero h1 span{color:var(--gold);font-style:italic}
+.hero p{font-size:15px;line-height:1.9;color:#f2e9e4;max-width:490px;margin-bottom:30px}
+.hero-buttons{display:flex;gap:13px;flex-wrap:wrap}
+.hero .primary-btn{background:var(--gold);border-color:var(--gold);color:#291018}
+.section{padding:90px 0}
+.section-head{text-align:center;max-width:650px;margin:0 auto 43px}
+.section-head .eyebrow{margin-bottom:13px}
+.section-head h2{font:700 clamp(30px,4vw,45px) 'Playfair Display',serif;color:var(--wine);margin-bottom:14px}
+.section-head p{color:var(--muted);font-size:14px;line-height:1.8}
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.feature{background:white;padding:27px 18px;text-align:center;border:1px solid #f0e6dc;border-radius:8px}
+.feature-icon{font-size:30px;margin-bottom:14px}
+.feature h3{font:600 18px 'Playfair Display';margin-bottom:8px;color:var(--wine)}
+.feature p{font-size:12px;line-height:1.7;color:var(--muted)}
+.menu-section{background:#f5eee4}
+.category-row{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.category-btn{background:white;border:1px solid #e9ded0;border-radius:30px;padding:10px 19px;color:#574b45;font-size:12px;font-weight:700}
+.category-btn.active,.category-btn:hover{background:var(--wine);border-color:var(--wine);color:white}
+.menu-tools{max-width:470px;margin:0 auto 35px}
+.menu-tools input{width:100%;padding:14px 18px;border:1px solid #e4d8c9;border-radius:30px;background:white;outline:none}
+.food-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.food-card{background:white;border-radius:9px;overflow:hidden;box-shadow:0 5px 20px rgba(0,0,0,.04);transition:.3s}
+.food-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.food-img{height:225px;position:relative;overflow:hidden}
+.food-img img{height:100%;transition:.5s}
+.food-card:hover .food-img img{transform:scale(1.06)}
+.food-tag{position:absolute;top:13px;left:13px;background:#fffaf1;color:var(--wine);padding:7px 11px;border-radius:3px;font-size:10px;font-weight:800}
+.food-info{padding:20px}
+.food-info h3{font:700 21px 'Playfair Display';color:var(--wine);margin-bottom:8px}
+.food-info p{font-size:12px;line-height:1.7;color:var(--muted);min-height:41px}
+.food-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:17px}
+.price{font-size:20px;font-weight:800;color:var(--wine)}
+.add-btn{background:var(--wine);color:white;border:0;padding:10px 17px;border-radius:4px;font-size:12px;font-weight:700}
+.add-btn:hover{background:var(--gold);color:#291018}
+.no-results{text-align:center;grid-column:1/-1;padding:30px;color:var(--muted)}
+.offer{background:var(--wine);color:white;display:grid;grid-template-columns:1fr 1fr;align-items:center;overflow:hidden}
+.offer-content{padding:65px 10%}
+.offer h2{font:700 clamp(32px,4vw,48px) 'Playfair Display';margin:12px 0 18px}
+.offer p{color:#e5d6d4;font-size:14px;line-height:1.8;margin-bottom:23px}
+.offer img{height:100%;min-height:360px}
+.offer .primary-btn{background:var(--gold);color:#291018;border-color:var(--gold)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about-images{position:relative;padding:0 45px 45px 0}
+.about-images img{height:440px;border-radius:7px}
+.about-stamp{position:absolute;right:0;bottom:0;background:var(--gold);color:var(--wine);width:135px;height:135px;border:8px solid var(--cream);border-radius:50%;display:grid;place-content:center;text-align:center;font:700 17px 'Playfair Display'}
+.about-copy .eyebrow{margin-bottom:12px}
+.about-copy h2{font:700 43px 'Playfair Display';color:var(--wine);margin-bottom:20px}
+.about-copy p{font-size:14px;line-height:2;color:var(--muted);margin-bottom:15px}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.gallery-grid img{height:210px;border-radius:5px;transition:.3s}
+.gallery-grid img:hover{transform:scale(1.025)}
+.reviews{background:#f5eee4}
+.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.review-card{background:white;padding:28px;border-radius:7px}
+.stars{color:#d29d42;letter-spacing:3px;margin-bottom:14px}
+.review-card p{font:italic 16px/1.8 'Playfair Display';color:#62544e;margin-bottom:18px}
+.review-card h4{font-size:13px;color:var(--wine)}
+.review-card small{color:var(--muted);font-size:11px}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px}
+.contact-info h2{font:700 40px 'Playfair Display';color:var(--wine);margin-bottom:15px}
+.contact-info>p{color:var(--muted);font-size:14px;line-height:1.8;margin-bottom:25px}
+.contact-item{display:flex;gap:15px;margin:19px 0;align-items:flex-start}
+.contact-item span{font-size:23px}
+.contact-item strong{display:block;font-size:13px;margin-bottom:5px;color:var(--wine)}
+.contact-item p,.contact-item a{font-size:13px;color:var(--muted)}
+.contact-map{background:#eee5d9;min-height:350px;border-radius:8px;display:grid;place-content:center;text-align:center;padding:20px}
+.contact-map p{color:var(--muted);font-size:13px;margin:12px}
+.contact-map a{color:var(--wine);font-weight:700}
+footer{background:#291018;color:white;padding:55px 0 20px}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px;margin-bottom:35px}
+.footer-logo{font:700 30px 'Playfair Display';color:var(--gold);margin-bottom:12px}
+.footer-grid p{font-size:12px;line-height:1.9;color:#c6b5b3}
+.footer-grid h3{font:600 18px 'Playfair Display';margin-bottom:17px;color:var(--gold)}
+.footer-links{display:grid;gap:12px;font-size:12px;color:#d5c7c4}
+.footer-links a:hover{color:var(--gold)}
+.copyright{border-top:1px solid #53303a;padding-top:20px;text-align:center;font-size:11px;color:#bba9a9}
+.float-wa{position:fixed;right:19px;bottom:20px;z-index:90;background:#20b85a;color:white;border-radius:50px;padding:14px 18px;box-shadow:0 5px 20px #0003;font-size:13px;font-weight:800}
+.cart-panel{position:fixed;right:-430px;top:0;height:100%;width:min(400px,100%);background:white;z-index:300;box-shadow:-10px 0 35px #0002;transition:.35s;display:flex;flex-direction:column}
+.cart-panel.open{right:0}
+.cart-head{padding:23px;background:var(--wine);color:white;display:flex;justify-content:space-between;align-items:center}
+.cart-head h3{font:700 23px 'Playfair Display'}
+.close-btn{border:0;background:none;color:white;font-size:27px}
+.cart-items{padding:20px;overflow-y:auto;flex:1}
+.cart-item{display:flex;justify-content:space-between;gap:10px;padding:14px 0;border-bottom:1px solid #eee}
+.cart-item h4{font-size:14px;color:var(--wine)}
+.cart-item small{color:var(--muted)}
+.qty{display:flex;align-items:center;gap:9px;margin-top:8px}
+.qty button{border:1px solid #ddd;background:white;border-radius:4px;width:25px;height:25px}
+.cart-footer{padding:22px;border-top:1px solid #eee}
+.total-line{display:flex;justify-content:space-between;margin-bottom:17px;font-weight:800}
+.cart-footer .primary-btn{width:100%}
+.empty{text-align:center;padding:55px 10px;color:var(--muted)}
+.empty span{font-size:45px}
+.overlay{display:none;position:fixed;inset:0;background:#0007;z-index:200}
+.overlay.show{display:block}
+@media(max-width:800px){
+ .navlinks{display:none;position:absolute;top:76px;left:0;width:100%;background:#fffaf1;padding:22px;flex-direction:column;align-items:flex-start;border-top:1px solid #eee}
+ .navlinks.show{display:flex}
+ .menu-toggle{display:block}
+ .nav .primary-btn{display:none}
+ .hero{min-height:570px}
+ .features{grid-template-columns:repeat(2,1fr)}
+ .food-grid{grid-template-columns:repeat(2,1fr)}
+ .about-grid{gap:30px}
+ .gallery-grid{grid-template-columns:repeat(2,1fr)}
+ .review-grid{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+ .section{padding:65px 0}
+ .hero-content{padding:75px 0}
+ .hero h1{font-size:48px}
+ .food-grid{grid-template-columns:1fr}
+ .food-img{height:240px}
+ .offer{grid-template-columns:1fr}
+ .offer-content{padding:48px 7%}
+ .offer img{min-height:250px;max-height:300px}
+ .about-grid,.contact-grid{grid-template-columns:1fr}
+ .about-images img{height:330px}
+ .about-copy h2{font-size:36px}
+ .footer-grid{grid-template-columns:1fr;gap:25px}
+ .gallery-grid img{height:145px}
+ .features{gap:10px}
+ .feature{padding:20px 10px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">✦ GOOD FOOD · GREAT MOMENTS · WARM HOSPITALITY ✦</div>
+
+<header>
+ <div class="container nav">
+  <a href="#home" class="logo">ATITHI<small>RESTAURANT</small></a>
+  <nav class="navlinks" id="navlinks">
+   <a href="#home">Home</a>
+   <a href="#about">Our Story</a>
+   <a href="#menu">Menu</a>
+   <a href="#offers">Offers</a>
+   <a href="#gallery">Gallery</a>
+   <a href="#contact">Contact</a>
+  </nav>
+  <div class="nav-actions">
+   <button class="cart-btn" onclick="toggleCart()">🛒 <span class="cart-count" id="cartCount">0</span></button>
+   <a href="#menu" class="primary-btn">Order Now →</a>
+   <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+  </div>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="container">
+  <div class="hero-content">
+   <div class="eyebrow">WELCOME TO ATITHI RESTAURANT</div>
+   <h1>Every Meal Tells a <span>Delicious Story.</span></h1>
+   <p>Discover delightful flavours, beautifully prepared food and a warm dining experience. Your table of happiness is waiting.</p>
+   <div class="hero-buttons">
+    <a href="#menu" class="primary-btn">Explore Our Menu →</a>
+    <a href="#about" class="outline-btn">Discover Our Story</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section">
+ <div class="container">
+  <div class="section-head">
+   <div class="eyebrow">THE ATITHI EXPERIENCE</div>
+   <h2>More Than Just A Meal</h2>
+   <p>Great food, thoughtful hospitality and memorable moments come together at Atithi.</p>
+  </div>
+  <div class="features">
+   <div class="feature"><div class="feature-icon">🍲</div><h3>Freshly Prepared</h3><p>Enjoy food prepared fresh for a delightful experience.</p></div>
+   <div class="feature"><div class="feature-icon">🌿</div><h3>Quality Ingredients</h3><p>Thoughtfully selected ingredients in every dish.</p></div>
+   <div class="feature"><div class="feature-icon">❤️</div><h3>Made With Care</h3><p>Every meal served with warmth and attention.</p></div>
+   <div class="feature"><div class="feature-icon">✨</div><h3>Warm Hospitality</h3><p>A welcoming experience for every guest.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="section menu-section" id="menu">
+ <div class="container">
+  <div class="section-head">
+   <div class="eyebrow">EXPLORE OUR FLAVOURS</div>
+   <h2>Our Delicious Menu</h2>
+   <p>Find your favourite meal and add it to your cart. Menu items and prices below are demonstration content and must be updated.</p>
+  </div>
+  <div class="category-row" id="categories">
+   <button class="category-btn active" data-cat="All">All Items</button>
+   <button class="category-btn" data-cat="Starters">Starters</button>
+   <button class="category-btn" data-cat="Main Course">Main Course</button>
+   <button class="category-btn" data-cat="Rice">Rice & Biryani</button>
+   <button class="category-btn" data-cat="Breads">Breads</button>
+   <button class="category-btn" data-cat="Desserts">Desserts</button>
+   <button class="category-btn" data-cat="Drinks">Drinks</button>
+  </div>
+  <div class="menu-tools">
+   <input id="searchFood" type="search" placeholder="🔍  Search your favourite food..." oninput="renderMenu()">
+  </div>
+  <div class="food-grid" id="foodGrid"></div>
+ </div>
+</section>
+
+<section class="offer" id="offers">
+ <div class="offer-content">
+  <div class="eyebrow">SPECIAL MOMENTS, SPECIAL MEALS</div>
+  <h2>Make Every Meal A Celebration.</h2>
+  <p>Bring your family and friends together over a delicious meal. Explore our menu and discover something special.</p>
+  <a href="#menu" class="primary-btn">Explore Food Menu →</a>
+ </div>
+ <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1000&q=85" alt="Restaurant dining atmosphere">
+</section>
+
+<section class="section" id="about">
+ <div class="container about-grid">
+  <div class="about-images">
+   <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=900&q=85" alt="Restaurant dining experience">
+   <div class="about-stamp">A Taste<br>To Remember</div>
+  </div>
+  <div class="about-copy">
+   <div class="eyebrow">OUR STORY</div>
+   <h2>Atithi – Where Every Guest Matters.</h2>
+   <p>Atithi Restaurant welcomes you to enjoy delicious food and memorable moments. We believe that sharing a meal brings people closer.</p>
+   <p>Whether you are visiting with family, friends or celebrating a special occasion, we look forward to welcoming you.</p>
+   <a href="#contact" class="primary-btn">Visit Us →</a>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="gallery">
+ <div class="container">
+  <div class="section-head">
+   <div class="eyebrow">A FEAST FOR THE EYES</div>
+   <h2>Our Food Gallery</h2>
+   <p>A glimpse of delicious moments and beautiful dining experiences.</p>
+  </div>
+  <div class="gallery-grid">
+   <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=500&q=80" alt="Indian food">
+   <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=500&q=80" alt="Indian curry">
+   <img src="https://images.unsplash.com/photo-1563379091339-03246963d96c?w=500&q=80" alt="Biryani">
+   <img src="https://images.unsplash.com/photo-1574653853027-5d3ac2c2c8c1?w=500&q=80" alt="Indian meal">
+   <img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=500&q=80" alt="Paneer curry">
+   <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=500&q=80" alt="Snacks">
+   <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=500&q=80" alt="Grilled food">
+   <img src="https://images.unsplash.com/photo-1482049016688-2d3e1b311543?w=500&q=80" alt="Fresh meal">
+  </div>
+ </div>
+</section>
+
+<section class="section reviews">
+ <div class="container">
+  <div class="section-head">
+   <div class="eyebrow">GUEST EXPERIENCES</div>
+   <h2>Moments Worth Sharing</h2>
+   <p>We look forward to making every visit memorable.</p>
+  </div>
+  <div class="review-grid">
+   <div class="review-card"><div class="stars">★★★★★</div><p>"A wonderful place to enjoy a meal with family and friends."</p><h4>Guest Review</h4><small>Sample testimonial – replace with real review</small></div>
+   <div class="review-card"><div class="stars">★★★★★</div><p>"Good food and a welcoming dining experience."</p><h4>Guest Review</h4><small>Sample testimonial – replace with real review</small></div>
+   <div class="review-card"><div class="stars">★★★★★</div><p>"Looking forward to visiting again and enjoying more delicious food."</p><h4>Guest Review</h4><small>Sample testimonial – replace with real review</small></div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="contact">
+ <div class="container contact-grid">
+  <div class="contact-info">
+   <div class="eyebrow">COME SAY HELLO</div>
+   <h2>We'd Love To Welcome You.</h2>
+   <p>Have a question, want to place an order or planning a visit? Get in touch with us.</p>
+   <div class="contact-item"><span>📍</span><div><strong>Our Location</strong><p>ADD YOUR RESTAURANT ADDRESS HERE</p></div></div>
+   <div class="contact-item"><span>📞</span><div><strong>Call Us</strong><a href="tel:+910000000000">+91 XXXXX XXXXX</a></div></div>
+   <div class="contact-item"><span>🕒</span><div><strong>Opening Hours</strong><p>ADD YOUR RESTAURANT TIMINGS</p></div></div>
+   <div class="contact-item"><span>💬</span><div><strong>WhatsApp</strong><a href="#" onclick="openWhatsApp();return false;">Chat With Us</a></div></div>
+  </div>
+  <div class="contact-map">
+   <span style="font-size:48px">📍</span>
+   <h3 style="font-family:'Playfair Display';color:#451522">Find Atithi Restaurant</h3>
+   <p>Add your real Google Maps location to show directions to customers.</p>
+   <a href="https://maps.google.com/" target="_blank">Open Google Maps →</a>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="container">
+  <div class="footer-grid">
+   <div>
+    <div class="footer-logo">ATITHI RESTAURANT</div>
+    <p>A Taste of Tradition, A Feeling of Home.<br>Delicious food and warm hospitality for every guest.</p>
+   </div>
+   <div>
+    <h3>Quick Links</h3>
+    <div class="footer-links">
+     <a href="#home">Home</a><a href="#about">About Us</a><a href="#menu">Our Menu</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a>
+    </div>
+   </div>
+   <div>
+    <h3>Get In Touch</h3>
+    <div class="footer-links">
+     <a href="#contact">Restaurant Address</a>
+     <a href="tel:+910000000000">Call Restaurant</a>
+     <a href="#" onclick="openWhatsApp();return false;">WhatsApp Orders</a>
+     <a href="#offers">Special Offers</a>
+    </div>
+   </div>
+  </div>
+  <div class="copyright">© <span id="year"></span> Atithi Restaurant. All Rights Reserved.</div>
+ </div>
+</footer>
+
+<a class="float-wa" href="#" onclick="openWhatsApp();return false;">☘ WhatsApp</a>
+
+<div class="overlay" id="overlay" onclick="toggleCart()"></div>
+<aside class="cart-panel" id="cartPanel">
+ <div class="cart-head"><h3>Your Food Cart</h3><button class="close-btn" onclick="toggleCart()">×</button></div>
+ <div class="cart-items" id="cartItems"></div>
+ <div class="cart-footer">
+  <div class="total-line"><span>Subtotal</span><span id="cartTotal">₹0</span></div>
+  <button class="primary-btn" onclick="checkout()">Order via WhatsApp →</button>
+ </div>
+</aside>
+
+<script>
+// RESTAURANT SETTINGS – UPDATE THESE DETAILS
+const RESTAURANT = {
+  name: "Atithi Restaurant",
+  whatsapp: "910000000000"
+};
+
+// DEMO MENU – REPLACE WITH ACTUAL RESTAURANT MENU AND PRICES
+const foods = [
+ {id:1,name:"Paneer Butter Masala",cat:"Main Course",price:220,tag:"Popular",desc:"Rich and creamy paneer curry.",img:"https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=700&q=80"},
+ {id:2,name:"Veg Biryani",cat:"Rice",price:180,tag:"Chef's Choice",desc:"Aromatic rice with delicious spices.",img:"https://images.unsplash.com/photo-1563379091339-03246963d96c?w=700&q=80"},
+ {id:3,name:"Dal Tadka",cat:"Main Course",price:150,tag:"Classic",desc:"Comforting traditional lentil preparation.",img:"https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=700&q=80"},
+ {id:4,name:"Butter Naan",cat:"Breads",price:45,tag:"Favourite",desc:"Soft naan finished with butter.",img:"https://images.unsplash.com/photo-1600628422019-6c6a4e7d4a42?w=700&q=80"},
+ {id:5,name:"Samosa",cat:"Starters",price:35,tag:"Crispy",desc:"Crispy pastry with a spiced filling.",img:"https://images.unsplash.com/photo-1601050690597-df0568f70950?w=700&q=80"},
+ {id:6,name:"Gulab Jamun",cat:"Desserts",price:80,tag:"Sweet Treat",desc:"Soft and delicious traditional dessert.",img:"https://images.unsplash.com/photo-1666190092159-5e0b6d0c8a94?w=700&q=80"},
+ {id:7,name:"Masala Chaas",cat:"Drinks",price:40,tag:"Refreshing",desc:"Refreshing spiced buttermilk.",img:"https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=700&q=80"},
+ {id:8,name:"Veg Starter Platter",cat:"Starters",price:190,tag:"Special",desc:"A selection of delicious vegetarian bites.",img:"https://images.unsplash.com/photo-1547592180-85f173990554?w=700&q=80"},
+ {id:9,name:"Jeera Rice",cat:"Rice",price:120,tag:"Classic",desc:"Fluffy rice with fragrant cumin.",img:"https://images.unsplash.com/photo-1512058564366-18510be2db19?w=700&q=80"}
+];
+
+let cart = [];
+let activeCategory = "All";
+
+function renderMenu(){
+ const search = document.getElementById("searchFood").value.toLowerCase();
+ const filtered = foods.filter(f =>
+  (activeCategory === "All" || f.cat === activeCategory) &&
+  f.name.toLowerCase().includes(search)
+ );
+ const grid = document.getElementById("foodGrid");
+ if(!filtered.length){
+  grid.innerHTML='<div class="no-results">No food items found. Try another search.</div>';
+  return;
+ }
+ grid.innerHTML=filtered.map(f=>`
+  <article class="food-card">
+   <div class="food-img">
+    <img src="${f.img}" alt="${f.name}" loading="lazy">
+    <span class="food-tag">${f.tag}</span>
+   </div>
+   <div class="food-info">
+    <h3>${f.name}</h3>
+    <p>${f.desc}</p>
+    <div class="food-bottom">
+     <span class="price">₹${f.price}</span>
+     <button class="add-btn" onclick="addToCart(${f.id})">+ Add</button>
+    </div>
+   </div>
+  </article>`).join("");
+}
+
+document.querySelectorAll(".category-btn").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  document.querySelectorAll(".category-btn").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  activeCategory=btn.dataset.cat;
+  renderMenu();
+ });
+});
+
+function addToCart(id){
+ const food=foods.find(f=>f.id===id);
+ const existing=cart.find(i=>i.id===id);
+ if(existing) existing.qty++;
+ else cart.push({...food,qty:1});
+ updateCart();
+}
+
+function changeQty(id,amount){
+ const item=cart.find(i=>i.id===id);
+ if(!item)return;
+ item.qty+=amount;
+ if(item.qty<=0)cart=cart.filter(i=>i.id!==id);
+ updateCart();
+}
+
+function updateCart(){
+ document.getElementById("cartCount").textContent=cart.reduce((s,i)=>s+i.qty,0);
+ const total=cart.reduce((s,i)=>s+i.price*i.qty,0);
+ document.getElementById("cartTotal").textContent="₹"+total;
+ const box=document.getElementById("cartItems");
+ if(!cart.length){
+  box.innerHTML='<div class="empty"><span>🛒</span><h3>Your cart is empty</h3><p style="margin-top:8px">Add some delicious food to get started.</p></div>';
+ }else{
+  box.innerHTML=cart.map(i=>`
+   <div class="cart-item">
+    <div><h4>${i.name}</h4><small>₹${i.price} × ${i.qty}</small>
+     <div class="qty">
+      <button onclick="changeQty(${i.id},-1)">−</button>
+      <span>${i.qty}</span>
+      <button onclick="changeQty(${i.id},1)">+</button>
+     </div>
+    </div>
+    <strong>₹${i.price*i.qty}</strong>
+   </div>`).join("");
+ }
+}
+
+function toggleCart(){
+ document.getElementById("cartPanel").classList.toggle("open");
+ document.getElementById("overlay").classList.toggle("show");
+}
+
+function openWhatsApp(){
+ const number=RESTAURANT.whatsapp;
+ if(number==="910000000000"){
+  alert("Please update the restaurant WhatsApp number in the code first.");
+  return;
+ }
+ window.open("https://wa.me/"+number+"?text="+encodeURIComponent("Hello "+RESTAURANT.name+", I would like to enquire about your menu."),"_blank");
+}
+
+function checkout(){
+ if(!cart.length){
+  alert("Your cart is empty. Please add food items first.");
+  return;
+ }
+ const number=RESTAURANT.whatsapp;
+ if(number==="910000000000"){
+  alert("Please update the restaurant WhatsApp number in the code first.");
+  return;
+ }
+ const total=cart.reduce((s,i)=>s+i.price*i.qty,0);
+ let message="Hello "+RESTAURANT.name+"! I would like to place an order:\n\n";
+ cart.forEach(i=>message+=i.name+" x "+i.qty+" = ₹"+(i.price*i.qty)+"\n");
+ message+="\nSubtotal: ₹"+total;
+ message+="\n\nPlease confirm availability and delivery charges.";
+ window.open("https://wa.me/"+number+"?text="+encodeURIComponent(message),"_blank");
+}
+
+function toggleMenu(){
+ document.getElementById("navlinks").classList.toggle("show");
+}
+document.querySelectorAll(".navlinks a").forEach(a=>{
+ a.addEventListener("click",()=>document.getElementById("navlinks").classList.remove("show"));
+});
+document.getElementById("year").textContent=new Date().getFullYear();
+
+renderMenu();
+updateCart();
+</script>
+</body>
+</html>
+
